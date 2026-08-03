@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "API de Estudiantes - Programación II",
+    "description": "Colección CRUD para FastAPI y SQLite",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{"key": "base_url", "value": "http://127.0.0.1:8000"}],
+  "item": [
+    {
+      "name": "1. Verificar API",
+      "request": {"method": "GET", "url": "{{base_url}}/"}
+    },
+    {
+      "name": "2. Registrar estudiante",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"nombre\": \"Ana Martínez\",\n  \"cuenta\": \"20261001\",\n  \"carrera\": \"Ingeniería en Sistemas\",\n  \"correo\": \"ana@example.com\",\n  \"edad\": 21\n}"},
+        "url": "{{base_url}}/estudiantes"
+      }
+    },
+    {
+      "name": "3. Listar estudiantes",
+      "request": {"method": "GET", "url": "{{base_url}}/estudiantes"}
+    },
+    {
+      "name": "4. Buscar estudiante por ID",
+      "request": {"method": "GET", "url": "{{base_url}}/estudiantes/1"}
+    },
+    {
+      "name": "5. Actualizar estudiante",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"nombre\": \"Ana Martínez López\",\n  \"cuenta\": \"20261001\",\n  \"carrera\": \"Ingeniería en Sistemas\",\n  \"correo\": \"ana.martinez@example.com\",\n  \"edad\": 22\n}"},
+        "url": "{{base_url}}/estudiantes/1"
+      }
+    },
+    {
+      "name": "6. Eliminar estudiante",
+      "request": {"method": "DELETE", "url": "{{base_url}}/estudiantes/1"}
+    }
+  ]
+}
